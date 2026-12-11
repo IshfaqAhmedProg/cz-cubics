@@ -1,5 +1,11 @@
 # cz-cubics
 
+## 0.0.13
+
+### Patch Changes
+
+- [#18](https://github.com/IshfaqAhmedProg/cz-cubics/pull/18) [`b095219`](https://github.com/IshfaqAhmedProg/cz-cubics/commit/b09521937062a0bbee0c885041180aa1cefc515e) Thanks [@IshfaqAhmedProg](https://github.com/IshfaqAhmedProg)! - Upgrade commitizen version
+
 ## 0.0.12
 
 ### Patch Changes
