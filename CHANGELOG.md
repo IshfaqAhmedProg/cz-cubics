@@ -1,5 +1,11 @@
 # cz-cubics
 
+## 0.0.16
+
+### Patch Changes
+
+- [#24](https://github.com/IshfaqAhmedProg/cz-cubics/pull/24) [`c6895c8`](https://github.com/IshfaqAhmedProg/cz-cubics/commit/c6895c88b2ad0a7bfbb13dd105e996ea924618ba) Thanks [@IshfaqAhmedProg](https://github.com/IshfaqAhmedProg)! - Updated ci actions version, no changes to code
+
 ## 0.0.15
 
 ### Patch Changes
