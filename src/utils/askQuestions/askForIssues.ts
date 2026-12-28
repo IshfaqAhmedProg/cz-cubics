@@ -9,7 +9,7 @@ export function askForIssues(config: ResolvedCZCubicsConfig, prev?: string) {
     message: promptMessage("issues", QUESTION_DEFAULTS.issues.question, config),
     default: prev,
     validate: (input) => {
-      if (!/^\s*#?\d+(?:\s*,\s*#?\d+)*\s*$/.test(input)) {
+      if (input && !/^\s*#?\d+(?:\s*,\s*#?\d+)*\s*$/.test(input)) {
         return "Please enter comma-separated issue numbers (e.g., 4,5,69 or #4,#5,#69).";
       }
       return true;
