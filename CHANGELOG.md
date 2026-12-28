@@ -1,5 +1,11 @@
 # cz-cubics
 
+## 0.0.14
+
+### Patch Changes
+
+- [#20](https://github.com/IshfaqAhmedProg/cz-cubics/pull/20) [`693fe33`](https://github.com/IshfaqAhmedProg/cz-cubics/commit/693fe33195eda7e42f4809a5c3d3cd2b278a1b25) Thanks [@IshfaqAhmedProg](https://github.com/IshfaqAhmedProg)! - Added new option in config for sentenceCase, and hopefully cz will load faster as redundant packages and heavy inquirer@v8 has been replaced with @inquirer/prompts
+
 ## 0.0.13
 
 ### Patch Changes
