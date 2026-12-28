@@ -1,5 +1,11 @@
 # cz-cubics
 
+## 0.0.18
+
+### Patch Changes
+
+- [#28](https://github.com/IshfaqAhmedProg/cz-cubics/pull/28) [`cec0218`](https://github.com/IshfaqAhmedProg/cz-cubics/commit/cec0218e07f5c90c925a41a0a055f2eeda337c1a) Thanks [@IshfaqAhmedProg](https://github.com/IshfaqAhmedProg)! - Fix empty space getting trimmed when typing the subject
+
 ## 0.0.17
 
 ### Patch Changes
