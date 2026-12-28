@@ -40,24 +40,22 @@
     "commitizen": "^6"
   },
   "dependencies": {
-    "find-up": "^8.0.0",
+    "@commitlint/ensure": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@inquirer/prompts": "^10.0.3",
     "fuse.js": "^7.5.0",
     "inquirer-autocomplete-prompt": "^2.0.1",
-    "inquirer-maxlength-input-prompt": "^1.0.2",
-    "pad": "^3.3.0",
     "wrap-ansi": "^10.0.2"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.0",
     "@changesets/cli": "^3.0.1",
     "@commitlint/cli": "^21.2.2",
-    "@commitlint/types": "^21.2.0",
-    "@types/inquirer": "^9.0.10",
     "@types/node": "^26.4.0",
-    "commitizen": "^6.0.1",
+    "commitizen": "^6.1.1",
     "husky": "^9.1.7",
-    "tsdown": "^0.23.0",
-    "typescript": "^7.0.2"
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "build": "tsdown",

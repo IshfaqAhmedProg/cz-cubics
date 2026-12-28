@@ -8,8 +8,8 @@ export default defineConfig({
   format: ["cjs"],
   dts: true,
   deps: {
-    alwaysBundle: ["wrap-ansi", "find-up"],
+    alwaysBundle: ["wrap-ansi", "@commitlint/ensure"],
     neverBundle: ["@commitlint/types", "conventional-commits-parser"],
     onlyBundle: false,
-  }
+  },
 });

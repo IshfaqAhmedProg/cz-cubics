@@ -1,5 +1,6 @@
 import {
   DEFAULT_HEAD_FORMAT,
+  DEFAULT_SUBJECT_CASE,
   DEFAULT_SUBJECT_MAX_LENGTH,
   DEFAULT_TYPES,
 } from "./constants";
@@ -11,6 +12,7 @@ const defaultConfig: ResolvedCZCubicsConfig = {
   skipQuestions: [],
   subjectMaxLength: DEFAULT_SUBJECT_MAX_LENGTH,
   headFormat: DEFAULT_HEAD_FORMAT,
+  subjectCase: DEFAULT_SUBJECT_CASE,
 };
 
 async function getConfig(): Promise<ResolvedCZCubicsConfig> {

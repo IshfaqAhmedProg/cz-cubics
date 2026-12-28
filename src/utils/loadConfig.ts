@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
-import { findUp, findUpSync } from "find-up";
 import type { CZCubicsConfig } from "../config.type";
 import { CZ_NAME, POSSIBLE_CONFIG_FILES } from "./constants";
 import validateConfig from "./validateConfig";
+import { findUp } from "./findUp";
 
 type ConfigFile = Record<string, unknown>;
 
@@ -36,7 +36,7 @@ function parseConfigText(text: string): unknown {
 
 async function loadConfig(): Promise<CZCubicsConfig> {
   for (const filename of POSSIBLE_CONFIG_FILES) {
-    const filepath = await findUp(filename);
+    const filepath = findUp(filename);
     if (!filepath) {
       continue;
     }
@@ -51,7 +51,7 @@ async function loadConfig(): Promise<CZCubicsConfig> {
 
 function loadConfigSync(): CZCubicsConfig {
   for (const filename of POSSIBLE_CONFIG_FILES) {
-    const filepath = findUpSync(filename);
+    const filepath = findUp(filename);
     if (!filepath) {
       continue;
     }

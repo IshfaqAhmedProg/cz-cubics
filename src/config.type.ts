@@ -1,3 +1,5 @@
+import type { TargetCaseType } from "@commitlint/types";
+
 /** A commit type offered by the interactive commit prompt. */
 export interface CZCubicsCommitType {
   /** The conventional commit type keyword, such as `feat` or `fix`. */
@@ -12,7 +14,11 @@ export interface CZCubicsCommitType {
 export type CZCubicsHeaderTokens = "emoji" | "type" | "scope" | "subject";
 
 /** Optional questions that can be omitted from the interactive prompt. */
-export type CZCubicsSkippedQuestion = "scope" | "body" | "issues" | "breaking";
+export type CZCubicsSkippableQuestion =
+  | "scope"
+  | "body"
+  | "issues"
+  | "breaking";
 
 /** Custom prompt messages keyed by question name. */
 export interface CZCubicsQuestions {
@@ -32,24 +38,27 @@ export interface CZCubicsQuestions {
 
 /** User-provided cz-cubics configuration. All properties are optional. */
 export interface CZCubicsConfig {
-  /** Commit types offered by the prompt; defaults to `defaultTypes.json`. */
+  /** Commit types offered by the prompt @default defaultTypes.json */
   types?: CZCubicsCommitType[];
   /** Questions to omit; defaults to an empty list. */
-  skipQuestions?: CZCubicsSkippedQuestion[];
+  skipQuestions?: CZCubicsSkippableQuestion[];
   /** Predefined scope choices. */
   scopes?: string[];
   /** Overrides for the generated Inquirer question messages. */
   questions?: CZCubicsQuestions;
-  /** Maximum subject length; defaults to `100`. */
+  /** Maximum subject length @default 100 */
   subjectMaxLength?: number;
-  /** Commit header template; defaults to `{emoji} {type}{scope}: {subject}`. */
+  /** The string case used for the subject @default "sentence-case" */
+  subjectCase?: TargetCaseType;
+  /** Commit header template @default "{emoji} {type}{scope}: {subject}" */
   headFormat?: string;
 }
 
 /** Configuration after default values have been applied. */
 export interface ResolvedCZCubicsConfig extends CZCubicsConfig {
   types: CZCubicsCommitType[];
-  skipQuestions: CZCubicsSkippedQuestion[];
+  skipQuestions: CZCubicsSkippableQuestion[];
+  subjectCase: TargetCaseType;
   subjectMaxLength: number;
   headFormat: string;
 }

@@ -87,6 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+      minzip: ${{ steps.size.outputs.minzip }}
     permissions:
       contents: read
     steps:
@@ -102,12 +103,21 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Calculate minzipped bundle size while dist/ is already built
+      - name: Calculate bundle size
+        id: size
+        run: |
+          BYTES=$(npx -y esbuild ./dist/index.cjs --bundle --minify --platform=node | gzip -c | wc -c)
+          KB=$(awk "BEGIN {printf \"%.1f kB\", $BYTES/1024}")
+          echo "minzip=$KB" >> "$GITHUB_OUTPUT"
+
       # Packs the packages selected by select-mode into publishable tarballs.
       - name: Pack packages
         id: pack
         uses: changesets/action/pack@v2.1.1
         with:
           publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
+
 
   # The only job with id-token: write, since it's the only one that needs
   # OIDC to publish via npm trusted publishing. Publishes the tarballs
@@ -137,7 +147,19 @@ jobs:
       # Publishes the packed tarballs to npm via OIDC, then tags the repo
       # and creates the GitHub release for the published version.
       - name: Publish packages
+        id: publish
         uses: changesets/action/publish@v2.1.1
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           create-github-releases: true
+
+      - name: Update bundle size badge
+        if: steps.publish.outputs.published == 'true'
+        uses: schneegans/dynamic-badges-action@v1.9.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: 0d280a325a74aceb0f0b0c3d4b7fc7c7
+          filename: cz-cubics-size.json
+          label: minzipped size
+          message: ${{ needs.pack.outputs.minzip }}
+          color: blue

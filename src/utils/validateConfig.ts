@@ -1,9 +1,11 @@
+import type { TargetCaseType } from "@commitlint/types";
 import type {
   CZCubicsConfig,
   CZCubicsHeaderTokens,
-  CZCubicsSkippedQuestion,
+  CZCubicsSkippableQuestion,
 } from "../config.type";
 import { VALID_HEADER_TOKENS, VALID_SKIP_QUESTIONS } from "./constants";
+import { targetCases } from "./ensureCase";
 
 class ValidationErrors {
   readonly errors: string[] = [];
@@ -31,8 +33,11 @@ function extractTokens(headFormat: string): string[] {
   return [...headFormat.matchAll(/{([^{}]*)}/g)].map((match) => match[1]);
 }
 
-type FieldValidator = (value: unknown, errors: ValidationErrors) => void;
-const fieldValidators: Record<keyof CZCubicsConfig, FieldValidator> = {
+type ConfigFieldValidator = (value: unknown, errors: ValidationErrors) => void;
+const configFieldValidators: Record<
+  keyof CZCubicsConfig,
+  ConfigFieldValidator
+> = {
   types(value, errors) {
     if (!Array.isArray(value)) {
       errors.add("types", "must be an array");
@@ -45,7 +50,10 @@ const fieldValidators: Record<keyof CZCubicsConfig, FieldValidator> = {
         return;
       }
       if (typeof type.name !== "string" || type.name.length === 0) {
-        errors.add(`${path}.name`, "is required and must be a non-empty string");
+        errors.add(
+          `${path}.name`,
+          "is required and must be a non-empty string",
+        );
       }
       if (
         typeof type.description !== "string" ||
@@ -69,7 +77,7 @@ const fieldValidators: Record<keyof CZCubicsConfig, FieldValidator> = {
     value.forEach((question: unknown, index: number) => {
       if (
         typeof question !== "string" ||
-        !VALID_SKIP_QUESTIONS.includes(question as CZCubicsSkippedQuestion)
+        !VALID_SKIP_QUESTIONS.includes(question as CZCubicsSkippableQuestion)
       ) {
         errors.add(
           `skipQuestions[${index}]`,
@@ -105,8 +113,7 @@ const fieldValidators: Record<keyof CZCubicsConfig, FieldValidator> = {
       return;
     }
     const invalidTokens = extractTokens(value).filter(
-      (token) =>
-        !VALID_HEADER_TOKENS.includes(token as CZCubicsHeaderTokens),
+      (token) => !VALID_HEADER_TOKENS.includes(token as CZCubicsHeaderTokens),
     );
     if (invalidTokens.length > 0) {
       errors.add(
@@ -119,9 +126,21 @@ const fieldValidators: Record<keyof CZCubicsConfig, FieldValidator> = {
       );
     }
   },
+  subjectCase(value, errors) {
+    if (typeof value !== "string") {
+      errors.add("subjectCase", "must be a string");
+      return;
+    }
+    if (!targetCases.includes(value as TargetCaseType)) {
+      errors.add(
+        "subjectCase",
+        `${value} doesnt match any known subject case, known subject cases:\n${targetCases.join(",")}`,
+      );
+    }
+  },
 };
 
-/** Validate a parsed config object without changing it. */
+/** Validate a parsed config object */
 export default function validateConfig(
   loadedConfig: unknown,
 ): asserts loadedConfig is CZCubicsConfig {
@@ -133,8 +152,8 @@ export default function validateConfig(
   }
 
   for (const [field, value] of Object.entries(loadedConfig)) {
-    if (Object.hasOwn(fieldValidators, field)) {
-      fieldValidators[field as keyof CZCubicsConfig](value, errors);
+    if (Object.hasOwn(configFieldValidators, field)) {
+      configFieldValidators[field as keyof CZCubicsConfig](value, errors);
     }
   }
   errors.throwIfAny();
