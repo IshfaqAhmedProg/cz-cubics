@@ -1,6 +1,6 @@
 {
   "name": "cz-cubics",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "description": "A customizable Commitizen adapter",
   "repository": {
     "type": "git",

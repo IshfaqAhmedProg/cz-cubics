@@ -1,5 +1,11 @@
 # cz-cubics
 
+## 0.0.15
+
+### Patch Changes
+
+- [#22](https://github.com/IshfaqAhmedProg/cz-cubics/pull/22) [`0c559ae`](https://github.com/IshfaqAhmedProg/cz-cubics/commit/0c559ae57f6fc93696d403520703a00343706189) Thanks [@IshfaqAhmedProg](https://github.com/IshfaqAhmedProg)! - Fix issue question validation throwing for empty issues
+
 ## 0.0.14
 
 ### Patch Changes
