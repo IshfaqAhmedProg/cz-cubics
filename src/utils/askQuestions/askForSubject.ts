@@ -14,14 +14,13 @@ export function askForSubject(config: ResolvedCZCubicsConfig, prev?: string) {
     ),
     default: prev,
     transformer: (value: string) => {
-      const text = value.trim();
       const maxL = config.subjectMaxLength;
-      const len = text.length;
+      const len = value.trim().length;
       const ls = colorize(`${len}/${maxL}`, [
         [len >= maxL, "red"],
         [len > (80 * maxL) / 100, "yellow"],
       ]);
-      return `(${ls}) ${text}`;
+      return `(${ls}) ${value}`;
     },
     validate: (input: string) => {
       const t = input.trim();
