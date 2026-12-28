@@ -14,7 +14,7 @@ const commitlintConfig: UserConfig = {
   rules: {
     "type-empty": [2, "never"],
     "subject-empty": [2, "never"],
-    "subject-case": [2, "always", "sentence-case"],
+    "subject-case": [2, "always", config.subjectCase],
     "subject-max-length": [2, "always", config.subjectMaxLength],
     "type-enum": [2, "always", typeNames],
     "header-start-emoji": [2, "always"],

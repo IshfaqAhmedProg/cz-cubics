@@ -55,7 +55,7 @@
     "name": "chore"
   },
   {
-    "emoji": "↩️",
+    "emoji": "⏪",
     "description": "Reverts a previous commit",
     "name": "revert"
   }

@@ -1,6 +1,5 @@
 import wrap from "wrap-ansi";
 import type { ResolvedCZCubicsConfig } from "../config.type";
-import formatIssues from "./formatIssues";
 
 export interface CommitAnswers {
   type: {
@@ -10,7 +9,7 @@ export interface CommitAnswers {
   scope?: string;
   subject: string;
   body?: string;
-  breakingBody?: string;
+  breaking?: string;
   issues?: string;
 }
 
@@ -34,19 +33,19 @@ export default function formatCommitMessage(
     .replace(/{subject}/g, subject)
     .replace(/\s+/g, " ");
 
-  const head =
-    commitMessage.length > columns
-      ? `${commitMessage.slice(0, columns - 1)}…`
-      : commitMessage;
+  const head = wrap(commitMessage, columns);
   const body = wrap((answers.body ?? "").replace(/\s*\|\s*/g, "\n"), columns);
   const breaking =
-    answers.breakingBody && answers.breakingBody.trim().length !== 0
+    answers.breaking && answers.breaking.trim().length !== 0
       ? wrap(
-          `BREAKING CHANGE: ${answers.breakingBody.replace(/\s*\|\s*/g, "\n").trim()}`,
+          `BREAKING CHANGE: ${answers.breaking.replace(/\s*\|\s*/g, "\n").trim()}`,
           columns,
         )
       : "";
-  const footer = formatIssues(answers.issues);
+  const numbers = answers.issues?.match(/\d+/g);
+  const footer = numbers
+    ? `Closes ${numbers.map((num) => `#${num}`).join(", closes ")}`
+    : "";
 
   return [head, body, breaking, footer].filter(Boolean).join("\n\n").trim();
 }
