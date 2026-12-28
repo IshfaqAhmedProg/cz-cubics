@@ -1,5 +1,4 @@
 import autocompletePrompt from "inquirer-autocomplete-prompt";
-import maxlengthInputPrompt from "inquirer-maxlength-input-prompt";
 import createQuestions from "./utils/createQuestions";
 import formatCommitMessage from "./utils/formatCommitMessage";
 import getConfig from "./utils/getConfig";
@@ -21,7 +20,6 @@ interface Commitizen {
  */
 async function promptCommitMessage(cz: Commitizen): Promise<string> {
   cz.prompt.registerPrompt("autocomplete", autocompletePrompt);
-  cz.prompt.registerPrompt("maxlength-input", maxlengthInputPrompt);
 
   const config = await getConfig();
   const answers = await cz.prompt(createQuestions(config));
@@ -29,9 +27,10 @@ async function promptCommitMessage(cz: Commitizen): Promise<string> {
 }
 
 /** Commitizen adapter entry point. */
-export const prompter = (
+export const prompter = async (
   cz: Commitizen,
   commit: (message: string) => void,
-): void => {
-  void promptCommitMessage(cz).then(commit);
+): Promise<void> => {
+  const message = await promptCommitMessage(cz);
+  commit(message);
 };

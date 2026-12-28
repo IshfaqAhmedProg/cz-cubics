@@ -43,7 +43,6 @@
     "find-up": "^8.0.0",
     "fuse.js": "^7.5.0",
     "inquirer-autocomplete-prompt": "^2.0.1",
-    "inquirer-maxlength-input-prompt": "^1.0.2",
     "pad": "^3.3.0",
     "wrap-ansi": "^10.0.2"
   },

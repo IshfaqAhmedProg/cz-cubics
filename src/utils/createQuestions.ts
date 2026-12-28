@@ -1,6 +1,7 @@
 import Fuse from "fuse.js";
 import type { ResolvedCZCubicsConfig } from "../config.type";
 import getTypeChoices, { type TypeChoice } from "./getTypeChoices";
+import { colorize } from "./colorize";
 
 type PromptQuestion = Record<string, unknown>;
 
@@ -70,12 +71,29 @@ export default function createQuestions(
       when: !config.skipQuestions.includes("scope"),
     },
     {
-      type: "maxlength-input",
+      type: "input",
       name: "subject",
       message: promptMessage("subject", "Write a short description:"),
-      maxLength: config.subjectMaxLength,
-      validate: (input: string) =>
-        input.trim().length > 0 || "Subject cannot be empty.",
+      transformer: (value: string) => {
+        const text = value.trim();
+        const maxL = config.subjectMaxLength;
+        const len = text.length;
+        const ls = colorize(`${len}/${maxL}`, [
+          [len >= maxL, "red"],
+          [len > (80 * maxL) / 100, "yellow"],
+        ]);
+        return `(${ls}) ${text}`;
+      },
+      validate: (input: string) => {
+        const t = input.trim();
+        if (t.length === 0) {
+          return "Subject cannot be empty.";
+        }
+        if (t.length > config.subjectMaxLength) {
+          return `Subject must be ${config.subjectMaxLength} characters or fewer (currently ${t.length}).`;
+        }
+        return true;
+      },
     },
     {
       type: "input",
