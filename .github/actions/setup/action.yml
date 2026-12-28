@@ -15,7 +15,7 @@ runs:
   using: composite
   steps:
     - name: Setup pnpm
-      uses: pnpm/action-setup@v4 # reads version from the packageManager field in package.json
+      uses: pnpm/action-setup@v6 # reads version from the packageManager field in package.json
 
     - name: Setup Node.js
       uses: actions/setup-node@v6
