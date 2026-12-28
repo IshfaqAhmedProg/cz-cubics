@@ -3,7 +3,7 @@
 A customizable [Commitizen](https://github.com/commitizen/cz-cli) adapter with emoji-prefixed conventional commit messages, plus a ready-to-extend `commitlint` config.
 
 [![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
-![Minzipped Size](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/IshfaqAhmedProg/0d280a325a74aceb0f0b0c3d4b7fc7c7/raw/bundle-size.json)
+![Minzipped Size](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/IshfaqAhmedProg/0d280a325a74aceb0f0b0c3d4b7fc7c7/raw/cz-cubics-size.json)
 
 ## Installation
 
