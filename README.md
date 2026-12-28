@@ -3,7 +3,7 @@
 A customizable [Commitizen](https://github.com/commitizen/cz-cli) adapter with emoji-prefixed conventional commit messages, plus a ready-to-extend `commitlint` config.
 
 [![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
-[![npm bundle size](https://img.shields.io/bundlephobia/minzip/cz-cubics)](https://bundlephobia.com/package/cz-cubics)
+![Minzipped Size](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/IshfaqAhmedProg/0d280a325a74aceb0f0b0c3d4b7fc7c7/raw/bundle-size.json)
 
 ## Installation
 
@@ -41,12 +41,12 @@ pnpm commit
 
 ## Configuration
 
-Config is resolved from the nearest of the following files, searched via [`find-up`](https://www.npmjs.com/package/find-up) in this order:
+Config is resolved from the nearest of the following files, in this order:
 
 1. `.czrc`
 2. `package.json`
 
-The first matching file that contains a `config["cz-cubics"]` key wins if both exist, `.czrc` takes precedence.
+If both files contain `config["cz-cubics"]`, .czrc takes precedence.
 
 ### Config file shape
 
@@ -83,14 +83,15 @@ Custom configurations will be validated, invalid types, unknown `skipQuestions` 
 
 ### `CZCubicsConfig`
 
-| Property           | Type                   | Default                              | Description                                                                                                   |
-| ------------------ | ---------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `types`            | `CZCubicsCommitType[]` | contents of `defaultTypes.json`      | The list of commit types offered to the user.                                                                 |
-| `skipQuestions`    | `string[]`             | `[]`                                 | Skip any of: `scope`, `body`, `issues`, `breaking`. `type` and `subject` are mandatory and cannot be skipped. |
-| `scopes`           | `string[]`             | -                                    | Predefined scope choices (Inquirer.js choices array) shown in the scope autocomplete prompt.                  |
-| `questions`        | `Object`               | -                                    | Overrides for the generated Inquirer questions.                                                               |
-| `subjectMaxLength` | `number`               | `100`                                | Maximum allowed length of the subject line.                                                                   |
-| `headFormat`       | `string`               | `"{emoji} {type}{scope}: {subject}"` | Template for the commit header. Supports the tokens below.                                                    |
+| Property           | Type                   | Default                              | Description                                                                                                                |
+| ------------------ | ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `types`            | `CZCubicsCommitType[]` | contents of `defaultTypes.json`      | The list of commit types offered to the commiter.                                                                          |
+| `skipQuestions`    | `string[]`             | `[]`                                 | Skip any of: `scope`, `body`, `issues`, `breaking`. `type` and `subject` are mandatory and cannot be skipped.              |
+| `scopes`           | `string[]`             | -                                    | Predefined scope choices shown in the scope prompt, users can type a custom scope or pick `[none]`.                        |
+| `questions`        | `Object`               | -                                    | Overrides for the generated Inquirer questions.                                                                            |
+| `subjectMaxLength` | `number`               | `100`                                | Maximum allowed length of the subject line.                                                                                |
+| `subjectCase`      | `TargetCaseType`       | `sentence-case`                      | This accepts any value that commitlints `subject-case` accepts https://commitlint.js.org/reference/rules.html#subject-case |
+| `headFormat`       | `string`               | `"{emoji} {type}{scope}: {subject}"` | Template for the commit header. Supports the tokens below.                                                                 |
 
 ### `CZCubicsCommitType`
 
@@ -119,8 +120,6 @@ Each entry in `types` (and in `defaultTypes.json`) has the shape:
 | `{scope}`   | `(scope)` if a scope was entered, otherwise empty. |
 | `{subject}` | The trimmed subject line.                          |
 
-Any run of consecutive whitespace left behind by an omitted token (e.g. no scope) is collapsed to a single space.
-
 ### Example `.czrc`
 
 ```json
@@ -133,6 +132,7 @@ Any run of consecutive whitespace left behind by an omitted token (e.g. no scope
       ],
       "scopes": ["api", "ui", "docs"],
       "skipQuestions": ["issues", "breaking"],
+      "subjectCase": "lower-case",
       "subjectMaxLength": 72,
       "headFormat": "{emoji} {type}{scope}: {subject}"
     }
@@ -149,7 +149,7 @@ The final message is assembled as:
 
 <body>
 
-BREAKING CHANGE: <breakingBody>
+BREAKING CHANGE: <breaking>
 
 <footer (issues)>
 ```
@@ -187,11 +187,11 @@ It includes:
 
 - `type-empty`: never,
 - `subject-empty`: never,
-- `subject-case`: `sentence-case`, always enforced.
-- `subject-max-length`: `100`, always enforced, taken from your resolved `subjectMaxLength` config.
+- `subject-case`: always enforced, taken from your resolved `subjectCase` config.
+- `subject-max-length`: always enforced, taken from your resolved `subjectMaxLength` config.
 - `type-enum`: restricted to the `name` of each entry in your resolved `types` config, so only your configured commit types pass.
-- `header-start-emoji`: always enforced the header must start with an [Extended_Pictographic](https://unicode.org/reports/tr51/) character (an emoji), matching the leading `{emoji} ` token in `headFormat`.
-- `header-has-emoji`: off by default (severity `0`) same emoji detection, but checks the entire header line rather than just the leading token. Enable it (severity `2`) with `"always"` if you want emoji allowed anywhere in the header rather than only at the start.
+- `header-start-emoji`: always enforced the header must start with an [Extended_Pictographic](https://unicode.org/reports/tr51/) character (an emoji), matching the leading `{emoji}` token in `headFormat`.
+- `header-has-emoji`: off by default, same emoji detection, but checks the entire header line rather than just the leading token. Enable it (severity `2`) with `"always"` if you want emoji allowed anywhere in the header rather than only at the start.
 - A `parserPreset` whose `headerPattern` and `headerCorrespondence` are **built dynamically from your resolved `headFormat`**, rather than hardcoded. This means:
   - Changing `headFormat` in your config automatically changes what the linter parses and validates.
   - Required tokens (`{type}`, `{subject}`) use a matching strategy that still lets the overall header parse successfully even when one of them is empty
