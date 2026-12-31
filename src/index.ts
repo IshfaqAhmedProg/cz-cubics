@@ -7,8 +7,8 @@ import getConfig from "./utils/getConfig";
  */
 async function promptCommitMessage(): Promise<string> {
   const config = await getConfig();
-  const answers = await askQuestions(config);
-  return formatCommitMessage(answers, config);
+  const formattedCommitMessage = await askQuestions(config);
+  return formattedCommitMessage;
 }
 
 /** Commitizen adapter entry point. */
