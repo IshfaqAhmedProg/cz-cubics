@@ -10,6 +10,7 @@ import { askForBody } from "./askForBody";
 import { askForBreaking } from "./askForBreaking";
 import { askForIssues } from "./askForIssues";
 import { QUESTION_DEFAULTS } from "../constants";
+import { drawBox } from "../boxDrawer";
 
 type AnswerKey = keyof CommitAnswers;
 
@@ -39,7 +40,7 @@ async function ask<K extends AnswerKey>(
 
 export default async function askQuestions(
   config: ResolvedCZCubicsConfig,
-): Promise<CommitAnswers> {
+): Promise<string> {
   const skipped: readonly string[] = config.skipQuestions;
   const keys = Object.keys(askers) as AnswerKey[];
   const fields = keys.filter((key) => !skipped.includes(key));
@@ -48,9 +49,12 @@ export default async function askQuestions(
   for (const key of fields) {
     await ask(key, answers, config);
   }
+  let formatted = "";
 
   while (true) {
-    console.log(`\n${formatCommitMessage(answers, config)}\n`);
+    formatted = formatCommitMessage(answers, config);
+
+    console.log(drawBox(formatted));
 
     const action = await select<AnswerKey | "confirm">({
       message: "Commit this message?",
@@ -66,8 +70,15 @@ export default async function askQuestions(
 
     if (action === "confirm") {
       console.log("Comitting...");
-      return answers;
+      return formatted;
     }
     await ask(action, answers, config);
   }
+}
+function logHr(length: number) {
+  return console.log(
+    Array.from({ length: length })
+      .map(() => "┈")
+      .join(""),
+  );
 }
