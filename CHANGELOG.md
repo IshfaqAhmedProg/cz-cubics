@@ -1,5 +1,11 @@
 # cz-cubics
 
+## 0.0.19
+
+### Patch Changes
+
+- [#30](https://github.com/IshfaqAhmedProg/cz-cubics/pull/30) [`0522cb6`](https://github.com/IshfaqAhmedProg/cz-cubics/commit/0522cb64bf0124b30804b0bb77df7d8bad5a88e9) Thanks [@IshfaqAhmedProg](https://github.com/IshfaqAhmedProg)! - Added a visual box around the preview
+
 ## 0.0.18
 
 ### Patch Changes
